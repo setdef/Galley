@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # The break after the first of #lines, as Kinsoku fixes it.
+  #
+  # Private to Galley: a caller can't name it.
+  class Break < Data
+    # The break after the first of +lines+.
+    def self.new: (Array[String] lines) -> instance
+
+    def initialize: (Array[String] lines) -> void
+
+    # The lines from the break's line on.
+    attr_reader lines: Array[String]
+
+    # The lines from here on with the break fixed by +fixing+: the line
+    # less its last character, and the rest broken again from that
+    # character, when the break falls wrong; the line and the rest fixed,
+    # otherwise.
+    def fixed: (Fixing fixing) -> Array[String]
+
+    private def wrong?: () -> bool
+
+    private def following: () -> String
+
+    private def line: () -> String
+
+    private def rest: () -> Array[String]
+
+    private def kept: () -> String
+
+    private def carried: () -> String
+  end
+end

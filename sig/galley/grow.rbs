@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Type grown by whole sizes while the next size still fits, as a name
+  # that fills its room: from #from up to #most at the largest. Give a
+  # block that takes a size and says whether the type fits at it.
+  class Grow < Data
+    # Growing from +from+ to +most+ at the largest.
+    def self.new: (from: Integer, most: Integer) -> instance
+
+    def initialize: (from: Integer, most: Integer) -> void
+
+    # The size to start from.
+    attr_reader from: Integer
+
+    # The largest size.
+    attr_reader most: Integer
+
+    # One more than #from each time, while the size is below #most and the
+    # block says the type fits at the next size; #from when it fits at
+    # none above it.
+    def size: () { (Integer size) -> bool } -> Integer
+
+    private def grows?: (^(Integer) -> bool fits) -> bool
+
+    private def larger: () -> Integer
+  end
+end

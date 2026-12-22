@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Layout: given the sizes of lines, blocks, cards, or cells and the space
+# they go in, where each one goes. It never reads a font file and never
+# draws: the caller gives the fonts it sets type in, in any unit, and draws
+# each thing where the answer says.
+module Galley
+end

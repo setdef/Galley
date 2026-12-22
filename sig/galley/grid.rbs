@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Cells of one size in rows of #columns, each a cell and a gap from the
+  # one before it, across and down, such as the tiles of a menu, the keys
+  # of a keypad, or the characters of monospaced text.
+  class Grid < Data
+    # The grid whose first cell is +cell+, in rows of +columns+, its cells
+    # +gap+ apart across and down.
+    def self.of: (Box cell, columns: Integer, ?gap: Float) -> Grid
+
+    # The grid whose columns go along +across+ and whose rows go along
+    # +down+, in rows of +columns+.
+    private def self.new: (across: Pitch, down: Pitch, columns: Integer) -> instance
+
+    def initialize: (across: Pitch, down: Pitch, columns: Integer) -> void
+
+    # The columns.
+    private attr_reader across: Pitch
+
+    # The rows.
+    private attr_reader down: Pitch
+
+    # How many cells a row holds.
+    private attr_reader columns: Integer
+
+    # The cell at +column+ and +row+, from 0.
+    def box: (Integer column, Integer row) -> Box
+
+    # The grid whose #columns and +rows+ of cells, gaps and all, fill its
+    # first cell, as a keypad fills its space.
+    def divided: (?rows: Integer) -> Grid
+
+    # The grid moved so that its #columns, gaps and all, are centered on
+    # +point+ across.
+    def centered_on: (Float point) -> Grid
+
+    # The places of +names+, in rows of #columns from the top left.
+    def place: (Array[untyped] names) -> Places
+
+    # The places of +names+, in rows of #columns, each row centered on
+    # +on+ across, a short last row as well.
+    def centered: (Array[untyped] names, on: Float) -> Places
+  end
+end

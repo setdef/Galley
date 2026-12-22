@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # One character of a font whose characters are all as wide as each
+  # other, such as a terminal's.
+  #
+  # Private to Galley: a caller can't name it.
+  class Cell < Data
+    # One character of +font+.
+    def self.new: (_Font font) -> instance
+
+    def initialize: (_Font font) -> void
+
+    # The font.
+    attr_reader font: _Font
+
+    # How wide the character is: the width of "0" in the font.
+    def width: () -> Float
+  end
+end

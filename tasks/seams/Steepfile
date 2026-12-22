@@ -1,0 +1,23 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+require_relative "../lib/gate/manifest"
+
+# Fount's signatures, in the folder where Bundler installed Fount, or in the one
+# that FOUNT_SIG gives, as the tests do to check a copy they have changed. Steep
+# finds a signature folder only by its path relative to this file.
+here = Pathname(__dir__).realpath
+fount = Pathname(ENV.fetch("FOUNT_SIG") { File.join(Gem.loaded_specs.fetch("fount").full_gem_path, "sig") }).realpath
+signatures = [File.join("..", "..", "sig"), fount.relative_path_from(here).to_s]
+libraries = signatures.flat_map { Gate::Manifest.in(here.join(it).to_s).libraries }.uniq
+
+# The one target that loads the signatures of the gem and of Fount together, so
+# that it checks the seam between them, which the gem's own target can't, since
+# the gem doesn't list Fount.
+target :seams do
+  signature(".", *signatures)
+  check "seams.rb"
+  library(*libraries) unless libraries.empty?
+end

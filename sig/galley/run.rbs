@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Lengths laid end to end along one axis, each its gap after the one
+  # before: the arithmetic a Stack places by.
+  #
+  # Private to Galley: a caller can't name it.
+  class Run < Data
+    # The run of +blocks+' heights and gaps, in order.
+    def self.of: (Array[_Stacked] blocks) -> Run
+
+    # A run of +lengths+, each after the gap of the same place in +gaps+;
+    # the first gap is left out.
+    def self.new: (Array[Float] lengths, Array[Float] gaps) -> instance
+
+    def initialize: (Array[Float] lengths, Array[Float] gaps) -> void
+
+    # How long each thing is.
+    attr_reader lengths: Array[Float]
+
+    # The gap before each thing.
+    attr_reader gaps: Array[Float]
+
+    # How long the whole run is: its lengths and the gaps between them.
+    def length: () -> Float
+
+    # Where each thing starts, the first at +from+, and each after it the
+    # one before's start, plus its length, plus the gap.
+    def starts: (Float from) -> Array[Float]
+
+    # Where each thing starts with the run aligned in +span+ as +align+
+    # says (Align).
+    def starts_in: (Span span, Symbol align) -> Array[Float]
+
+    private def rest: () -> Run
+
+    private def following: (Float from) -> Float
+
+    private def next_gap: () -> Float
+  end
+end

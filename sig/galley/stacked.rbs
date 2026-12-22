@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # One thing a Stack places, by its name, under the one before: a
+  # Block, or a Line standing by one of its boxes (Line#block).
+  interface _Stacked
+    # What the thing's place goes by.
+    def name: () -> untyped
+
+    # How tall the thing is.
+    def height: () -> Float
+
+    # How far below the thing before it the thing goes.
+    def gap: () -> Float
+
+    # The rank by which the thing may be left out, the lowest first, or
+    # +nil+ for a thing that always stays.
+    def drop: () -> Float?
+
+    # The thing's name and its box, with its top at +top+ and its middle
+    # across at +middle+.
+    def placed: (Float top, Float middle) -> [untyped, Box]
+
+    # The lines that stand in the thing's place among +boxes+, by name:
+    # none for a block, and the line itself for a line.
+    def lines: (Hash[untyped, Box] boxes) -> Hash[untyped, Line]
+  end
+end

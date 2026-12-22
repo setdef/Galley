@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A Line in a Stack, by its #name, standing by one of its boxes, its
+  # capitals' (Line#caps) or its line box (Line#box): the stack places
+  # that box as it places a Block, and the line stands where it goes.
+  # Line#block makes one.
+  #
+  # Private to Galley: a caller can't name it.
+  class Standing < Data
+    # +line+, named +name+, standing by its +by+ box, +gap+ below the
+    # thing before it.
+    def self.new: (untyped name, Line line, :caps | :box by, Float gap) -> instance
+
+    def initialize: (untyped name, Line line, :caps | :box by, Float gap) -> void
+
+    # What the line's place goes by: any object, such as a Symbol.
+    attr_reader name: untyped
+
+    # The line.
+    attr_reader line: Line
+
+    # Which of its boxes the line stands by: +:caps+ or +:box+.
+    attr_reader by: :caps | :box
+
+    # How far below the thing before it the line's box goes.
+    attr_reader gap: Float
+
+    # How tall the line's box is.
+    def height: () -> Float
+
+    # +nil+: a line always stays when a stack leaves blocks out.
+    def drop: () -> nil
+
+    # The line's #name and its box, with its top at +top+ and its middle
+    # across at +middle+.
+    def placed: (Float top, Float middle) -> [untyped, Box]
+
+    # The line, by its #name, standing where +boxes+ places its box.
+    def lines: (Hash[untyped, Box] boxes) -> Hash[untyped, Line]
+
+    # The line moved so that its box is +place+: starting at its left
+    # edge, its baseline as far below the place's top as the box's top
+    # is above the baseline.
+    private def stand: (Box place) -> Line
+
+    private def baseline_in: (Box place) -> Float
+
+    private def block: () -> Block
+
+    # The line's box with the line on a baseline at 0, so that the
+    # baseline is the place's top less the box's y, to the last bit.
+    private def reach: () -> Box
+  end
+end

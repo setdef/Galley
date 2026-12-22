@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A Line's texts set side by side, by name: how wide they are together,
+  # how far they reach, and where each one is.
+  #
+  # Private to Galley: a caller can't name it.
+  class Texts < Data
+    # The texts +by_name+, in the order they are set.
+    def self.new: (Hash[untyped, Text] by_name) -> instance
+
+    def initialize: (Hash[untyped, Text] by_name) -> void
+
+    # The texts, by name, in order.
+    attr_reader by_name: Hash[untyped, Text]
+
+    # How wide the texts are together.
+    def width: () -> Float
+
+    # The type that reaches as far as every text's font.
+    def type: () -> Type
+
+    # The line box of each text, by name, the first starting at +left+,
+    # each standing on +baseline+.
+    def boxes: (Float left, Float baseline) -> Hash[untyped, Box]
+
+    # The box of the column at +index+, from 0, of texts whose characters
+    # are all as wide as the first text's "0", the first column starting
+    # at +left+, as tall as the line box of the texts on +baseline+.
+    def column: (Float left, Float baseline, Integer index) -> Box
+
+    # How many columns of the first text's font fit in +room+.
+    def columns_within: (Float room) -> Integer
+
+    private def columns: (Float left) -> Pitch
+
+    private def cell: () -> Float
+
+    private def lineup: () -> Lineup
+
+    private def settings: () -> Hash[untyped, Setting]
+  end
+end

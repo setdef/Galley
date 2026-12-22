@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Things side by side by name, each its width and the #gap after the
+  # one before: the arithmetic a Row places by.
+  #
+  # Private to Galley: a caller can't name it.
+  class Lineup < Data
+    # A lineup of +widths+, by name, +gap+ apart.
+    def self.new: (Hash[untyped, Float] widths, Float gap) -> instance
+
+    def initialize: (Hash[untyped, Float] widths, Float gap) -> void
+
+    # How wide each thing is, by name, in order.
+    attr_reader widths: Hash[untyped, Float]
+
+    # The gap between one thing and the next.
+    attr_reader gap: Float
+
+    # How long the lineup is: its widths, and the gap times one less than
+    # how many there are.
+    def length: () -> Float
+
+    # The sum of the widths.
+    def total: () -> Float
+
+    # The gaps between the things: the gap times one less than how many
+    # there are.
+    def gaps: () -> Float
+
+    # The lineup with every width scaled by one factor so that the
+    # lineup, gaps and all, is +room+ long; as it is when it fits.
+    def squeezed: (Float room) -> Lineup
+
+    # Where each thing starts, by name: the first at +from+, and each after
+    # it the one before's start plus the sum of that one's width and the
+    # gap.
+    def starts: (Float from) -> Hash[untyped, Float]
+
+    # Where each thing starts with the lineup aligned in +span+ as +align+
+    # says (Align).
+    def starts_in: (Span span, Symbol align) -> Hash[untyped, Float]
+
+    private def first: () -> untyped
+
+    private def advance: () -> Float
+
+    private def rest: () -> Lineup
+  end
+end

@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Names laid in a Grid's rows.
+  #
+  # Private to Galley: a caller can't name it.
+  class Cells < Data
+    # The cells of +names+, in rows of +columns+.
+    def self.new: (Array[untyped] names, Integer columns) -> instance
+
+    def initialize: (Array[untyped] names, Integer columns) -> void
+
+    # The names, in order.
+    attr_reader names: Array[untyped]
+
+    # How many cells a row holds.
+    attr_reader columns: Integer
+
+    # The places of the names, each row in the grid the block gives for
+    # the number of names the row holds.
+    def places: () { (Integer size) -> Grid } -> Places
+
+    private def boxes: () { (Integer size) -> Grid } -> Array[[untyped, Box]]
+
+    private def tiers: () -> Array[Tier]
+  end
+end

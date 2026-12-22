@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Columns of a font whose characters are all as wide as each other, each
+  # #width wide, such as a terminal's.
+  #
+  # Private to Galley: a caller can't name it.
+  class Columns < Data
+    # Columns +width+ wide.
+    def self.new: (Float width) -> instance
+
+    def initialize: (Float width) -> void
+
+    # How wide each column is.
+    attr_reader width: Float
+
+    # How many columns fit in +room+: the most whose widths, as many
+    # times #width as there are columns, add up to no more than +room+;
+    # 0 when not even one does.
+    def within: (Float room) -> Integer
+
+    private def estimate: (Float room) -> Integer
+
+    private def across: (Integer count) -> Float
+  end
+end

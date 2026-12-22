@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # How much of a space blocks may take up down it.
+  #
+  # Private to Galley: a caller can't name it.
+  class Room < Data
+    # A room +extent+ long.
+    def self.new: (Float extent) -> instance
+
+    def initialize: (Float extent) -> void
+
+    # How long the space is.
+    attr_reader extent: Float
+
+    # Whether +blocks+, their heights and the gaps between them, are no
+    # taller than the room's #extent, within Stack::SLACK, so that
+    # heights that add up to the extent with a little rounding fit.
+    def holds?: (Array[_Stacked] blocks) -> bool
+  end
+end

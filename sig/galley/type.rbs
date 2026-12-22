@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # One face of type at one size, as a font measures it (::of) or as your
+  # code measured it: how far it reaches above its baseline (#ascent) and
+  # below it (#descent), and how tall its capital letters stand on the
+  # baseline (#cap_height). It makes
+  # the blocks that lines of it fill in a Stack, either way of centering
+  # them: by their capitals, from the top of the first line's capitals to
+  # the last line's baseline, or by their whole line boxes.
+  class Type < Data
+    # The type of +font+: its ascent, descent, and cap height.
+    def self.of: (_Font font) -> Type
+
+    # The type that reaches as far as every one of +types+, of which there
+    # is at least one: the highest ascent, the lowest descent, and the
+    # tallest capitals.
+    def self.around: (Array[Type] types) -> Type
+
+    private def self.most: (Array[Type] types) { (Type type) -> Float } -> Float
+
+    # The type whose measurements are +ascent+, +descent+, and
+    # +cap_height+.
+    def self.new: (ascent: Float, descent: Float, cap_height: Float) -> instance
+
+    def initialize: (ascent: Float, descent: Float, cap_height: Float) -> void
+
+    # How far the type reaches above its baseline.
+    attr_reader ascent: Float
+
+    # How far the type reaches below its baseline.
+    attr_reader descent: Float
+
+    # How tall the type's capital letters stand on its baseline.
+    attr_reader cap_height: Float
+
+    # A block for a line named +name+ as tall as its capitals, +width+
+    # across and +gap+ below the line before. Its place's bottom is the
+    # line's baseline.
+    def caps: (untyped name, ?width: Float, ?gap: Float) -> Block
+
+    # A block for a line named +name+ as tall as its line box, +width+
+    # across and +gap+ below the line before. Its baseline is #baseline of
+    # its place.
+    def line: (untyped name, ?width: Float, ?gap: Float) -> Block
+
+    # The baseline of a line whose line box is placed at +line+: #ascent
+    # below its top.
+    def baseline: (Box line) -> Float
+
+    # The middle of the line box of a line on +baseline+, for drawing code
+    # that centers text on a point.
+    def middle: (Float baseline) -> Float
+
+    # The line box of a line +across+ a span and standing on +baseline+:
+    # from #ascent above the baseline to #descent below it.
+    def line_box: (Span across, Float baseline) -> Box
+
+    # The box of the capitals of a line +across+ a span and standing on
+    # +baseline+: from #cap_height above the baseline to the baseline.
+    def caps_box: (Span across, Float baseline) -> Box
+  end
+end

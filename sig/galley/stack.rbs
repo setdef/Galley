@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Blocks one under another inside a #space, each its gap below the one
+  # before, centered across the space. As a group they are centered down
+  # the space, or start at its top (#align +:start+); a group too tall for
+  # the space starts at its top and runs past its bottom. Lines of type go
+  # among the blocks, each standing by one of its boxes (Line#block).
+  #
+  # #fit shrinks and drops what doesn't fit: given the blocks at each of
+  # some scales, largest first, it places them at the largest scale they
+  # fit at, and only when even the smallest is too large does it leave out
+  # blocks with a drop rank, the lowest first, and then grows back to the
+  # largest scale that what is left fits at.
+  class Stack < Data
+    # How far past its space a group may run and still fit, so that sizes
+    # that add up to the space's height with a little rounding fit.
+    SLACK: Float
+
+    # A stack in +space+, centered down it (+:center+) or from its top
+    # (+:start+).
+    def self.new: (space: Box, ?align: Symbol) -> instance
+
+    def initialize: (space: Box, ?align: Symbol) -> void
+
+    # Where the blocks go.
+    attr_reader space: Box
+
+    # +:center+ or +:start+.
+    attr_reader align: Symbol
+
+    # The places of +blocks+, in order, as sized at +scale+, and each line
+    # among them standing in its place (Places#lines).
+    def place: (Array[_Stacked] blocks, ?scale: Float) -> Places
+
+    # The places of the blocks that +blocks+ gives for a scale, at the
+    # largest of +scales+ they fit at, with as few blocks dropped as that
+    # takes; at the last of +scales+, with every block that must stay, when
+    # nothing fits.
+    def fit: (Array[Float] scales) { (Float scale) -> Array[_Stacked] } -> Places
+
+    # Each of +lines+, by name, standing where the stack puts it: one under
+    # another, each +gap+ below the one before, centered across the space,
+    # and as a group centered down it or from its top. Lines stack by
+    # their capitals (+by+ +:caps+), each gap from one line's baseline to
+    # the top of the next line's capitals, or by their line boxes (+:box+),
+    # each gap from one line box's bottom to the next one's top.
+    def lines: (Hash[untyped, Line] lines, by: :caps | :box, ?gap: Float) -> Hash[untyped, Line]
+
+    private def room: () -> Room
+
+    private def placing: (Array[_Stacked] blocks, Hash[untyped, Box] boxes, Float scale) -> Places
+
+    private def standing: (Array[_Stacked] blocks, Hash[untyped, Box] boxes) -> Hash[untyped, Line]
+
+    private def boxes: (Array[_Stacked] blocks) -> Hash[untyped, Box]
+
+    private def placed: (Array[_Stacked] blocks, Array[Float] tops) -> Hash[untyped, Box]
+
+    private def middle: () -> Float
+
+    private def tops: (Array[_Stacked] blocks) -> Array[Float]
+  end
+end

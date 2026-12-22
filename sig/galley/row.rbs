@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Things side by side inside a #space, such as a bar of buttons, each as
+  # wide as given and #gap after the one before, as tall as the space. As
+  # a group they are centered in the space by their middle (#align
+  # +:middle+), even when too wide for it; centered only when they fit
+  # (+:center+), starting at the left otherwise; or from its left
+  # (+:start+). To center a row on a point, give it a space with no width
+  # at that point.
+  class Row < Data
+    # A row in +space+, its things +gap+ apart, aligned as +align+ says.
+    def self.new: (space: Box, ?gap: Float, ?align: Symbol) -> instance
+
+    def initialize: (space: Box, ?gap: Float, ?align: Symbol) -> void
+
+    # Where the things go.
+    attr_reader space: Box
+
+    # The gap between one thing and the next.
+    attr_reader gap: Float
+
+    # +:middle+, +:center+, or +:start+.
+    attr_reader align: Symbol
+
+    # Whether +widths+, and the gaps between them, are no wider than the
+    # space, within Stack::SLACK.
+    private def fits?: (Hash[untyped, Float] widths) -> bool
+
+    # The places of things +widths+ wide, by name.
+    def place: (Hash[untyped, Float] widths) -> Places
+
+    # +widths+ scaled by one factor so that they and their gaps fill the
+    # space, when they are too wide for it; as they are when they fit.
+    def squeezed: (Hash[untyped, Float] widths) -> Hash[untyped, Float]
+
+    private def lineup: (Hash[untyped, Float] widths) -> Lineup
+
+    private def boxes: (Hash[untyped, Float] widths) -> Hash[untyped, Box]
+
+    private def starts: (Hash[untyped, Float] widths) -> Hash[untyped, Float]
+  end
+end

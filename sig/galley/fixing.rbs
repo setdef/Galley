@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Text broken into lines as #wrap breaks it, with each break fixed as
+  # Kinsoku says.
+  #
+  # Private to Galley: a caller can't name it.
+  class Fixing < Data
+    # Whether a break between +line+ and the +following+ line falls wrong:
+    # the line has more than one character, and the following one starts
+    # with a character of Kinsoku::NOT_AT_START or the line ends with one
+    # of Kinsoku::NOT_AT_END.
+    def self.wrong?: (String line, String following) -> bool
+
+    # Whether +line+ starts with a character of Kinsoku::NOT_AT_START.
+    private def self.starts_wrong?: (String line) -> bool
+
+    # Whether +line+ ends with a character of Kinsoku::NOT_AT_END.
+    private def self.ends_wrong?: (String line) -> bool
+
+    # Kinsoku over the line breaking +wrap+ does.
+    def self.new: (^(String) -> Array[String] wrap) -> instance
+
+    def initialize: (^(String) -> Array[String] wrap) -> void
+
+    # Breaks text into lines, as a font does.
+    attr_reader wrap: ^(String) -> Array[String]
+
+    # +text+ in lines as #wrap breaks it, with every break fixed.
+    def lines: (String text) -> Array[String]
+
+    # +lines+, each break between them fixed in turn.
+    def fixed: (Array[String] lines) -> Array[String]
+  end
+end

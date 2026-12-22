@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # One thing in a Stack, such as a line of words, a few lines, or a
+  # button: its #name, which its place goes by, how tall it is, the #gap
+  # above it, and how wide it is, centered across the stack's space. A
+  # block with a #drop rank may be left out when there is no room for it,
+  # the lowest rank first; a block without one always stays.
+  class Block < Data
+    # A block named +name+, +height+ tall, +gap+ below the block before
+    # it, +width+ across, with an optional +drop+ rank.
+    def self.new: (name: untyped, height: Float, ?gap: Float, ?width: Float, ?drop: Float?) -> instance
+
+    def initialize: (name: untyped, height: Float, ?gap: Float, ?width: Float, ?drop: Float?) -> void
+
+    # What the block's place goes by: any object, such as a Symbol.
+    attr_reader name: untyped
+
+    # How tall the block is.
+    attr_reader height: Float
+
+    # How far below the block before it the block goes; the first block's
+    # gap is left out.
+    attr_reader gap: Float
+
+    # How wide the block is.
+    attr_reader width: Float
+
+    # The rank by which the block may be left out, the lowest first, or
+    # +nil+ for a block that always stays.
+    attr_reader drop: Float?
+
+    # The block's #name and its box, with its top at +top+ and its middle
+    # across at +middle+.
+    def placed: (Float top, Float middle) -> [untyped, Box]
+
+    # The lines that stand in the block's place: none.
+    def lines: (Hash[untyped, Box] _boxes) -> Hash[untyped, Line]
+  end
+end

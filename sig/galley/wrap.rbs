@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Text broken into lines no wider than #room, where the width of any
+  # text is what #width, your measuring, says it is: words are split at
+  # whitespace and joined by one space, and each line takes as many as
+  # fit.
+  class Wrap < Data
+    # Lines no wider than +room+, as the block measures text.
+    def self.within: (Float room) { (String text) -> Float } -> Wrap
+
+    # Lines no wider than +room+, as +width+ measures text.
+    def self.new: (Float room, ^(String) -> Float width) -> instance
+
+    def initialize: (Float room, ^(String) -> Float width) -> void
+
+    # How wide a line may be.
+    attr_reader room: Float
+
+    # How wide a piece of text is.
+    attr_reader width: ^(String) -> Float
+
+    # +text+'s words, each line as many as fit after the first, which
+    # starts a line whatever its width; a word too wide stands alone. No
+    # words make no lines.
+    def lines: (String text) -> Array[String]
+
+    # As few lines as #lines makes, but as even as they can be, so that no
+    # word is left alone on the last: the first of #lines at narrower
+    # rooms, from half the room up, in steps of a fiftieth of it or 1,
+    # whichever is more, that makes no more lines.
+    def balanced: (String text) -> Array[String]
+
+    # #lines, with each line too wide broken into pieces that fit, a
+    # character at a time; a piece holds at least one character.
+    def broken: (String text) -> Array[String]
+
+    # +line+ #broken, each line it breaks into keeping its leading spaces,
+    # so that a line that continues another lines up with it.
+    def hanging: (String line) -> Array[String]
+
+    private def fits?: (String text) -> bool
+
+    private def broken_word: (String word) -> Array[String]
+
+    private def fitting: () -> ^(String) -> bool
+  end
+end

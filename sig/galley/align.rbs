@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Where a length starts in a span, by the name of an alignment.
+  #
+  # Private to Galley: a caller can't name it.
+  module Align
+    # At the span's start.
+    def self.start: (Span span, Float _length) -> Float
+
+    # Centered in the span, or at its start when the length is as long as
+    # the span or longer.
+    def self.center: (Span span, Float length) -> Float
+
+    # Centered in the span, whether it fits or not, so a span with no
+    # length centers on its start.
+    def self.middle: (Span span, Float length) -> Float
+
+    # Ending at the span's finish, whether it fits or not.
+    def self.finish: (Span span, Float length) -> Float
+
+    # Where +length+ starts in +span+ aligned as +name+ says.
+    def self.call: (Symbol name, Span span, Float length) -> Float
+  end
+end

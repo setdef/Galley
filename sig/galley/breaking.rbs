@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A word too wide being broken into pieces, as Wrap#broken breaks it.
+  #
+  # Private to Galley: a caller can't name it.
+  class Breaking < Data
+    # The #parts broken so far, each as wide as +fits+ says fits.
+    def self.new: (^(String) -> bool fits, Array[String] parts) -> instance
+
+    # +word+ broken into pieces, a character at a time, each as wide as
+    # +fits+ says fits, and at least one character long.
+    def self.pieces: (String word, ^(String) -> bool fits) -> Array[String]
+
+    def initialize: (^(String) -> bool fits, Array[String] parts) -> void
+
+    # Whether a piece is no wider than the room.
+    attr_reader fits: ^(String) -> bool
+
+    # The pieces so far.
+    attr_reader parts: Array[String]
+
+    # The pieces with +char+ at the end of the last, when it fits there or
+    # the last is empty, or starting a piece of its own.
+    def add: (String char) -> Breaking
+
+    private def joins?: (String char) -> bool
+
+    private def before: () -> Array[String]
+
+    private def last: () -> String
+  end
+end

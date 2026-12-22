@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A rectangle: its left edge #x, its top edge #y, and how wide and tall
+  # it is, in the caller's units, with y growing downward. A box is where
+  # a thing goes, and the space things go in.
+  class Box < Data
+    # The box whose span across is +across+ and whose span down is +down+.
+    def self.of: (Span across, Span down) -> Box
+
+    # The smallest box around every one of +boxes+, of which there is at
+    # least one.
+    def self.around: (Array[Box] boxes) -> Box
+
+    # The smallest span down around every one of +boxes+.
+    private def self.downs: (Array[Box] boxes) -> Span
+
+    # A box from +x+, +y+, +width+ across and +height+ down.
+    def self.new: (x: Float, y: Float, width: Float, height: Float) -> instance
+
+    def initialize: (x: Float, y: Float, width: Float, height: Float) -> void
+
+    # The left edge.
+    attr_reader x: Float
+
+    # The top edge.
+    attr_reader y: Float
+
+    # How wide the box is.
+    attr_reader width: Float
+
+    # How tall the box is.
+    attr_reader height: Float
+
+    # The box's span across: from #x, #width long.
+    def across: () -> Span
+
+    # The box's span down: from #y, #height long.
+    def down: () -> Span
+
+    # The right edge: #x plus #width.
+    def right: () -> Float
+
+    # The bottom edge: #y plus #height.
+    def bottom: () -> Float
+
+    # The middle across: #x plus half the #width.
+    def center_x: () -> Float
+
+    # The middle down: #y plus half the #height.
+    def center_y: () -> Float
+
+    # The box with its left edge moved in to +left+ and its right edge to
+    # +right+, as Span#cut moves them.
+    def cut_across: (Float left, Float right) -> Box
+
+    # The box with its top edge moved in to +top+ and its bottom edge to
+    # +bottom+, as Span#cut moves them.
+    def cut_down: (Float top, Float bottom) -> Box
+
+    # The box shrunk by +amount+ on every side, or grown when +amount+ is
+    # negative.
+    def inset: (Float amount) -> Box
+  end
+end

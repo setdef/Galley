@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A typeface at one size: what galley measures text through when it
+  # sets the text in a Line. Every measure is in one unit, the caller's,
+  # such as pixels or points. A Font of Fount has these four methods, and
+  # so can any other object, such as one that counts a terminal's columns
+  # and rows.
+  interface _Font
+    # How far the font's lines reach above their baseline.
+    def ascent: () -> Float
+
+    # How far the font's lines reach below their baseline, as a positive
+    # number.
+    def descent: () -> Float
+
+    # How tall the font's capital letters stand on the baseline.
+    def cap_height: () -> Float
+
+    # How wide +text+ is, set in the font.
+    def width: (String text) -> Float
+  end
+end

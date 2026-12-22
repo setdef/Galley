@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Where something starts along one axis, and how long it is: a box's
+  # width from its left edge, or its height from its top. A Box is two
+  # spans, one across and one down.
+  class Span < Data
+    # The span from +from+ to +to+, or an empty one at +from+ when +to+ is
+    # before it.
+    def self.between: (Float from, Float to) -> Span
+
+    # The span from +before+ before +point+ to +after+ after it, such as a
+    # line box's span down, from its ascent above its baseline to its
+    # descent below.
+    def self.about: (Float point, Float before, Float after) -> Span
+
+    # The smallest span around every one of +spans+, of which there is at
+    # least one.
+    def self.around: (Array[Span] spans) -> Span
+
+    # The last finish of +spans+.
+    private def self.latest: (Array[Span] spans) -> Float
+
+    # A span from +start+ for +length+.
+    def self.new: (Float start, Float length) -> instance
+
+    def initialize: (Float start, Float length) -> void
+
+    # Where the span starts.
+    attr_reader start: Float
+
+    # How long the span is.
+    attr_reader length: Float
+
+    # Where the span ends: #start plus #length.
+    def finish: () -> Float
+
+    # The span's middle: #start plus half the #length.
+    def middle: () -> Float
+
+    # The same span, moved so that its middle is at +point+.
+    def centered_on: (Float point) -> Span
+
+    # The span with its start moved in to +from+ and its finish to +to+;
+    # an end already inside stays where it is, and a span cut to nothing is
+    # empty.
+    def cut: (Float from, Float to) -> Span
+
+    # The span shrunk by +amount+ at each end, or grown when +amount+ is
+    # negative.
+    def inset: (Float amount) -> Span
+  end
+end

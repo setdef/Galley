@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A Stack#fit worked out: the scale the blocks fit at, with the names
+  # #dropped that they need left out.
+  #
+  # Private to Galley: a caller can't name it.
+  class Fitting < Data
+    # The fitting of what +blocks+ gives at each of +scales+ in +room+.
+    def self.of: (Room room, Array[Float] scales, ^(Float) -> Array[_Stacked] blocks) -> Fitting
+
+    # The fitting of what +blocks+ gives at each of +scales+, with the
+    # blocks named in +dropped+ left out.
+    def self.new: (Room room, Array[Float] scales, ^(Float) -> Array[_Stacked] blocks, Array[untyped] dropped) -> instance
+
+    def initialize: (Room room, Array[Float] scales, ^(Float) -> Array[_Stacked] blocks, Array[untyped] dropped) -> void
+
+    # The room the blocks go in.
+    attr_reader room: Room
+
+    # The scales tried, largest first.
+    attr_reader scales: Array[Float]
+
+    # The blocks at a scale.
+    attr_reader blocks: ^(Float) -> Array[_Stacked]
+
+    # The names of the blocks left out.
+    attr_reader dropped: Array[untyped]
+
+    # The places in +stack+ of the blocks kept, at the largest scale they
+    # fit at.
+    def places: (Stack stack) -> Places
+
+    private def scale: () -> Float
+
+    private def fits_at?: (Float scale) -> bool
+
+    private def kept: (Float scale) -> Array[_Stacked]
+  end
+end

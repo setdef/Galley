@@ -1,0 +1,92 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A line of type: texts set side by side, each in its font, all
+  # standing on one #baseline, the first starting at #left. Each text goes by
+  # its name, as a place does in Places, so a line of several fonts or
+  # colors answers where each text is. The line measures each text through
+  # its font when the text is set (Text), so its caller never measures.
+  #
+  # A line answers two boxes: its line box (#box), from the highest
+  # ascent above the baseline to the lowest descent below it, and the box
+  # of its capitals (#caps), from the top of the tallest capitals to the
+  # baseline. A line made by ::of or ::new stands at 0 on a baseline at 0;
+  # #at and #across place it.
+  class Line < Data
+    # A line of +string+ set in +font+, whose one text is named +:text+.
+    def self.of: (_Font font, String string) -> Line
+
+    # A line of +texts+, by name, in order, of which there is at least
+    # one, starting at +left+ and standing on +baseline+.
+    def self.new: (texts: Hash[untyped, Text], ?left: Float, ?baseline: Float) -> instance
+
+    def initialize: (texts: Hash[untyped, Text], ?left: Float, ?baseline: Float) -> void
+
+    # The texts, by name, in the order they are set.
+    attr_reader texts: Hash[untyped, Text]
+
+    # Where the line starts across: the left edge of its first text.
+    attr_reader left: Float
+
+    # The y of the line the texts stand on.
+    attr_reader baseline: Float
+
+    # How wide the line is: the sum of its texts' widths.
+    def width: () -> Float
+
+    # Whether the line is no wider than +room+.
+    def fits?: (Float room) -> bool
+
+    # The line standing on +baseline+, by default the one it stands on,
+    # placed against +point+ across as +align+ says: starting at it
+    # (+:start+), centered on it (+:middle+), or ending at it (+:finish+).
+    def at: (Float point, ?baseline: Float, ?align: Symbol) -> Line
+
+    # The line standing on +baseline+, by default the one it stands on,
+    # placed in +space+ as +align+ says: starting at the space's start
+    # (+:start+), centered in it whether it fits or not (+:middle+),
+    # centered only when it fits and starting at its start otherwise
+    # (+:center+), or ending at its finish (+:finish+).
+    def across: (Span space, ?baseline: Float, ?align: Symbol) -> Line
+
+    # The line box of the text named +name+, from its font's ascent above
+    # the baseline to its descent below it, or +nil+ for a text the line
+    # lacks.
+    def []: (untyped name) -> Box?
+
+    # The line box: from the highest ascent of the texts' fonts above the
+    # baseline to the lowest descent below it, as wide as the line.
+    def box: () -> Box
+
+    # The box of the line's capitals: from the top of the tallest
+    # capitals of the texts' fonts to the baseline, as wide as the line.
+    def caps: () -> Box
+
+    # The box of the column at +index+, from 0, of a line in a font whose
+    # characters are all as wide as each other: its start, one character
+    # of the first text's font wide, as #box is tall. The width of "0"
+    # in that font is one character's. A column past the line's last
+    # character is where the next character would start.
+    def column: (Integer index) -> Box
+
+    # How many columns of the line's first text's font fit in +room+: the
+    # most whose widths, one character each as in #column, add up to no
+    # more than +room+. A room too narrow for one, or one of negative
+    # width, holds 0. The line's text, #left, and #baseline don't matter.
+    def columns_within: (Float room) -> Integer
+
+    # The line as one thing in a Stack, among blocks or other lines, named
+    # +name+ and +gap+ below the thing before it. The stack places the
+    # box of the line's capitals (+by+ +:caps+), so that the gap runs to
+    # the top of the capitals, or its line box (+:box+), and Places#lines
+    # has the line standing where that box goes.
+    def block: (untyped name, by: :caps | :box, ?gap: Float) -> _Stacked
+
+    private def span: () -> Span
+
+    private def type: () -> Type
+
+    private def set: () -> Texts
+  end
+end

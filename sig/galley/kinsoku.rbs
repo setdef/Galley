@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Line breaking for Japanese by kinsoku shori, the rule Japanese
+  # typesetters follow: a line never starts with closing punctuation, a
+  # small kana, or the long-vowel mark (。、」ー ぁ), and never ends with
+  # opening punctuation (「 （). Your block breaks text into lines, as a
+  # font breaks it; each break that falls wrong moves back a character,
+  # carrying it to the next line, and what follows is broken again.
+  module Kinsoku
+    # The characters that never start a line.
+    NOT_AT_START: String
+
+    # The characters that never end a line.
+    NOT_AT_END: String
+
+    # +text+ in lines as the block breaks text, with every break fixed. No
+    # text makes no lines, and a line of one character is never emptied.
+    def self.lines: (String text) { (String text) -> Array[String] } -> Array[String]
+  end
+end

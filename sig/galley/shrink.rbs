@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Type shrunk by whole sizes until it fits, as a button's word or a
+  # screen's heading is: from #from down to #least at the smallest. What
+  # fits is yours to say: give a block that takes a size and says whether
+  # the type fits at it, such as whether the words measure no wider than
+  # their room.
+  class Shrink < Data
+    # The largest of +sizes+, in any order, at which the block says the
+    # type fits, such as whether a Line set at that size fits its room;
+    # +nil+ when it fits at none of them. It tries them from the largest
+    # down, and stops at the first that fits.
+    def self.largest: [S < Numeric] (Enumerable[S] sizes) { (S size) -> bool } -> S?
+
+    # Shrinking from +from+ to +least+ at the smallest.
+    def self.new: (from: Integer, least: Integer) -> instance
+
+    def initialize: (from: Integer, least: Integer) -> void
+
+    # The size to start from.
+    attr_reader from: Integer
+
+    # The smallest size.
+    attr_reader least: Integer
+
+    # The largest whole size from #from down at which the block says the
+    # type fits, or #least when it fits at none above it: one less each
+    # time, while the size is above #least and doesn't fit.
+    def size: () { (Integer size) -> bool } -> Integer
+
+    # #size when the type fits at it, and +nil+ when even #least is too
+    # large.
+    def fitting: () { (Integer size) -> bool } -> Integer?
+
+    private def smaller: () -> Shrink
+
+    private def shrinks?: (^(Integer) -> bool fits) -> bool
+  end
+end

@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Equal spans along one axis, each its length and #gap after the one
+  # before, from the #first: a Grid's columns, or its rows.
+  #
+  # Private to Galley: a caller can't name it.
+  class Pitch < Data
+    # Spans like +first+, +gap+ apart.
+    def self.new: (Span first, Float gap) -> instance
+
+    def initialize: (Span first, Float gap) -> void
+
+    # The first span.
+    attr_reader first: Span
+
+    # The gap after each span.
+    attr_reader gap: Float
+
+    # The span at +index+, from 0: the first's start plus the sum of its
+    # length and the gap, times +index+.
+    def at: (Integer index) -> Span
+
+    # How long +count+ spans and the gaps between them are: +count+ times
+    # the length, plus the gap times one less than +count+.
+    def length: (Integer count) -> Float
+
+    # The pitch whose +count+ spans and the gaps between them fill the
+    # first span.
+    def divided: (Integer count) -> Pitch
+
+    # The pitch whose +count+ spans and gaps are centered on +point+.
+    def centered_on: (Float point, Integer count) -> Pitch
+
+    private def start_of: (Integer index) -> Float
+
+    private def step: () -> Float
+
+    private def gaps: (Integer count) -> Float
+
+    private def share: (Integer count) -> Float
+  end
+end

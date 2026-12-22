@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Lines made as even as they can be, as Wrap#balanced makes them.
+  #
+  # Private to Galley: a caller can't name it.
+  class Balance < Data
+    # The balancing of +text+, which +wrap+ breaks into +fewest+.
+    def self.new: (Wrap wrap, String text, Array[String] fewest) -> instance
+
+    def initialize: (Wrap wrap, String text, Array[String] fewest) -> void
+
+    # The wrap the lines fit.
+    attr_reader wrap: Wrap
+
+    # The text.
+    attr_reader text: String
+
+    # The lines the wrap makes at its full room.
+    attr_reader fewest: Array[String]
+
+    # The lines at the narrowest room tried that makes no more of them
+    # than #fewest, or #fewest.
+    def lines: () -> Array[String]
+
+    private def evened: () -> Array[String]?
+
+    private def attempts: () -> Enumerator::Lazy[Array[String], void]
+
+    private def even?: (Array[String] lines) -> bool
+
+    private def within: (Numeric room) -> Array[String]
+
+    private def tries: () -> (Enumerator::ArithmeticSequence | Enumerator[Float | Integer, Range[Float | Integer]])
+
+    private def narrowest: () -> Integer
+
+    private def stride: () -> (Float | Integer)
+
+    private def room: () -> Float
+  end
+end

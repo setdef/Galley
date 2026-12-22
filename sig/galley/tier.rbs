@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # One row of names in a Grid.
+  #
+  # Private to Galley: a caller can't name it.
+  class Tier < Data
+    # The names of the row at +index+, from 0.
+    def self.new: (Array[untyped] names, Integer index) -> instance
+
+    # The rows of +names+, in rows of +columns+.
+    def self.split: (Array[untyped] names, Integer columns) -> Array[Tier]
+
+    def initialize: (Array[untyped] names, Integer index) -> void
+
+    # The names, in order.
+    attr_reader names: Array[untyped]
+
+    # Which row it is, from 0.
+    attr_reader index: Integer
+
+    # How many names the row holds.
+    def size: () -> Integer
+
+    # Each name with its cell in +grid+, in order.
+    def in: (Grid grid) -> Array[[untyped, Box]]
+  end
+end

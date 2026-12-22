@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A line broken with its indent kept, as Wrap#hanging breaks it.
+  #
+  # Private to Galley: a caller can't name it.
+  class Hang < Data
+    # The hanging of +line+ in +wrap+.
+    def self.new: (Wrap wrap, String line) -> instance
+
+    def initialize: (Wrap wrap, String line) -> void
+
+    # The wrap the lines fit.
+    attr_reader wrap: Wrap
+
+    # The line, with its leading spaces.
+    attr_reader line: String
+
+    # The line's words, broken to fit the room less its indent, each with
+    # the indent before it.
+    def lines: () -> Array[String]
+
+    private def narrower: () -> Wrap
+
+    private def indented: () -> Float
+
+    private def indent: () -> String
+  end
+end

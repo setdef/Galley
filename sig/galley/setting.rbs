@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A Text as a Line sets it: how far its font reaches, and where it goes.
+  #
+  # Private to Galley: a caller can't name it.
+  class Setting < Data
+    # The setting of +text+.
+    def self.new: (Text text) -> instance
+
+    def initialize: (Text text) -> void
+
+    # The text.
+    attr_reader text: Text
+
+    # How wide the text is in its font.
+    def width: () -> Float
+
+    # The font's ascent, descent, and cap height.
+    def type: () -> Type
+
+    # How wide one character of a font whose characters are all as wide
+    # as each other is: the width of "0" in the font.
+    def cell: () -> Float
+
+    # The text's line box, from its font's ascent above +baseline+ to its
+    # descent below it, starting at +left+ and #width wide.
+    def box: (Float left, Float baseline) -> Box
+  end
+end

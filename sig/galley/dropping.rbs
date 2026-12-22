@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Which of +blocks+ to leave out so that the rest fit #stack: those with
+  # a drop rank, the lowest first, as few as it takes, or all of them.
+  #
+  # Private to Galley: a caller can't name it.
+  class Dropping < Data
+    # The dropping of +blocks+ so that they fit +room+.
+    def self.new: (Room room, Array[_Stacked] blocks) -> instance
+
+    def initialize: (Room room, Array[_Stacked] blocks) -> void
+
+    # The room the blocks go in.
+    attr_reader room: Room
+
+    # The blocks, at the smallest scale.
+    attr_reader blocks: Array[_Stacked]
+
+    # The names of the blocks to leave out.
+    def names: () -> Array[untyped]
+
+    private def optional: () -> Array[_Stacked]
+
+    private def without: (Array[untyped] names) -> Array[_Stacked]
+  end
+end

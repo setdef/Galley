@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Lines being filled with words, as Wrap#lines fills them.
+  #
+  # Private to Galley: a caller can't name it.
+  class Filling < Data
+    # The #lines filled so far, each as wide as +fits+ says fits.
+    def self.new: (^(String) -> bool fits, Array[String] lines) -> instance
+
+    def initialize: (^(String) -> bool fits, Array[String] lines) -> void
+
+    # Whether a line is no wider than the room.
+    attr_reader fits: ^(String) -> bool
+
+    # The lines so far.
+    attr_reader lines: Array[String]
+
+    # The lines with +word+ after the last one's words, when it fits
+    # there, or starting a line of its own.
+    def add: (String word) -> Filling
+
+    private def joins?: (String word) -> bool
+
+    private def joined: (String word) -> String
+  end
+end

@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A string set in one font: one of the texts of a Line. It is measured
+  # once, when it is made, and so is one character of its font.
+  class Text < Data
+    # +string+ set in +font+, and +width+ wide: as wide as +font+
+    # measures +string+, unless given. One character of +font+ is +cell+
+    # wide: as wide as +font+ measures "0", unless given.
+    def self.new: (_Font font, String string, ?Float width, ?Float cell) -> instance
+                | (font: _Font, string: String, ?width: Float, ?cell: Float) -> instance
+
+    def initialize: (font: _Font, string: String, ?width: Float, ?cell: Float) -> void
+
+    # The font the string is set in.
+    attr_reader font: _Font
+
+    # The string.
+    attr_reader string: String
+
+    # How wide the string is in the font.
+    attr_reader width: Float
+
+    # How wide one character of the font is, in a font whose characters
+    # are all as wide as each other: the width of "0".
+    attr_reader cell: Float
+  end
+end

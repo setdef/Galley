@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Where the middles of things spread along one axis go, such as cards
+  # in a hand or along a row: a #step apart about a #middle, the step
+  # narrowed so that the first and the last are no more than #widest
+  # apart. It answers the middles by name, either of two ways that
+  # differ only in their last bits: #centers keeps them exactly
+  # symmetrical about the middle, and #from_first keeps each exactly the
+  # step after the one before.
+  class Spread < Data
+    # Things spread about +middle+, +step+ apart, the first and last no
+    # more than +widest+ apart.
+    def self.new: (middle: Float, step: Float, ?widest: Float) -> instance
+
+    def initialize: (middle: Float, step: Float, ?widest: Float) -> void
+
+    # The point the things spread about.
+    attr_reader middle: Float
+
+    # How far apart the things' middles are, at most.
+    attr_reader step: Float
+
+    # How far apart the first and the last may be; without limit unless
+    # given.
+    attr_reader widest: Float
+
+    # How far apart +count+ things are: #step, or #widest over one less
+    # than +count+ when that is less.
+    def step_for: (Integer count) -> Float
+
+    # The middle of each of +names+: #middle plus its index less half of
+    # one less than how many there are, times the step.
+    def centers: (Array[untyped] names) -> Hash[untyped, Float]
+
+    # The middle of each of +names+: the first's, #middle less half of one
+    # less than how many there are times the step, plus its index times
+    # the step.
+    def from_first: (Array[untyped] names) -> Hash[untyped, Float]
+
+    private def narrowed: (Integer count) -> Float
+  end
+end

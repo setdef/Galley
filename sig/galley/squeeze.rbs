@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A Lineup's widths scaled by one factor so that it fills #room, gaps
+  # and all, when it is too long for it.
+  #
+  # Private to Galley: a caller can't name it.
+  class Squeeze < Data
+    # The squeeze of +lineup+ into +room+.
+    def self.new: (Lineup lineup, Float room) -> instance
+
+    def initialize: (Lineup lineup, Float room) -> void
+
+    # The lineup squeezed.
+    attr_reader lineup: Lineup
+
+    # How long the lineup may be.
+    attr_reader room: Float
+
+    # Each width, by name, times the room less the gaps over the sum of the
+    # widths, or times 1 when that is more than 1.
+    def widths: () -> Hash[untyped, Float]
+
+    private def factor: () -> Float
+
+    private def left: () -> Float
+  end
+end

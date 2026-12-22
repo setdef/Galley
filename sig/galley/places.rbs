@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Where things went: each one's Box by its name, each line among them
+  # standing in its place, the #scale their sizes were given at, and
+  # whether they all fit.
+  class Places < Data
+    # The places +boxes+, by name, at +scale+, which all fit when +fits+,
+    # with +lines+ standing in them.
+    def self.new: (boxes: Hash[untyped, Box], scale: Float, fits: bool, ?lines: Hash[untyped, Line]) -> instance
+
+    def initialize: (boxes: Hash[untyped, Box], scale: Float, fits: bool, ?lines: Hash[untyped, Line]) -> void
+
+    # Each thing's box, by its name, in the order the things were given.
+    attr_reader boxes: Hash[untyped, Box]
+
+    # The scale the things' sizes were given at, 1 unless they were fitted.
+    attr_reader scale: Float
+
+    # Whether every thing fits its space.
+    attr_reader fits: bool
+
+    # Each line placed among the things, by its name, standing where its
+    # place is (Line#block), in the order the things were given; none
+    # unless a Stack placed lines.
+    attr_reader lines: Hash[untyped, Line]
+
+    # The box of the thing named +name+, or +nil+ for a thing that was
+    # left out or never given.
+    def []: (untyped name) -> Box?
+
+    # Whether there is a place for the thing named +name+.
+    def key?: (untyped name) -> bool
+
+    # Whether every thing fits its space.
+    def fits?: () -> bool
+
+    # The smallest box around every place, or +nil+ without any.
+    def bounds: () -> Box?
+
+    # These places and +other+'s together, their lines too, as for two
+    # stacks side by side: they fit when both do, at this scale.
+    def merge: (Places other) -> Places
+
+    private def both: [K, V] (Places other) { (Places places) -> Hash[K, V] } -> Hash[K, V]
+
+    private def both_fit?: (Places other) -> bool
+  end
+end
