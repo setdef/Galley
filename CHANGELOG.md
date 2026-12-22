@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-22
+
 ### Added
 
 - `Galley::Box` and `Galley::Span`: a rectangle that you can cut, inset, or wrap around others, and where it starts and how long it is along one axis.
@@ -20,3 +22,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Shrink` and `Galley::Grow`: the largest size of type that fits.
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
+
+[Unreleased]: https://github.com/setdef/Galley/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/setdef/Galley/releases/tag/v0.1.0
